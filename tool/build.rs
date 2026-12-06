@@ -14,9 +14,12 @@ fn describe_git() -> Result<String> {
 fn main() -> Result<()> {
     println!("cargo:rerun-if-env-changed=TOOL_VERSION");
 
+    // Order: explicit TOOL_VERSION, then the git tag (upstream behaviour),
+    // then the crate version. The last fallback keeps the version stable in
+    // this MIPS fork, which is built without upstream release tags.
     let version = std::env::var("TOOL_VERSION")
         .or_else(|_| describe_git())
-        .unwrap_or_else(|_| "unknown".into());
+        .unwrap_or_else(|_| env!("CARGO_PKG_VERSION").into());
 
     println!("cargo:rustc-env=TOOL_VERSION={version}");
 

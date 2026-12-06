@@ -538,6 +538,17 @@ pub struct OperationSequence {
 
 impl OperationSequence {
     pub(crate) fn add_delay(&mut self, delay: Delay) {
+        // A Delay is a full stop of the toolhead: everything before it must be
+        // finalized. Flushing the trailing MoveSequence here keeps the sequence
+        // drainable (see next_operation): without this, the Delay sits behind a
+        // MoveSequence that never advances (flush_count == 0), next_operation
+        // keeps returning None and the caller's buffer grows without bound until
+        // the process is OOM-killed on large files with many ESTIMATOR_ADD_TIME
+        // markers. Finalizing the moves before a full stop is also semantically
+        // correct.
+        if let Some(OperationSequenceOperation::MoveSequence(ms)) = self.ops.back_mut() {
+            ms.flush();
+        }
         self.ops.push_back(OperationSequenceOperation::Delay(delay));
     }
 
