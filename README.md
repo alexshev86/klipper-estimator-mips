@@ -80,6 +80,20 @@ tool/           CLI: post-process / estimate / dump-* subcommands
   build.rs                  TOOL_VERSION injection
 ```
 
+## Prebuilt binary
+
+A ready-to-run MIPS binary is attached to the
+[releases](https://github.com/alexshev86/klipper-estimator-mips/releases):
+
+- **v3.7.4** — `klipper_estimator_mips` (MIPS32r5, hard-float FP64, NaN2008,
+  glibc, o32, PIE/RELRO).
+  - sha256: `341ab0a5c500b1f43fc1b38fe37ee47c4d56b630f9709b9e3c2167489271f87c`
+  - size: 6 718 036 bytes
+  - `--version`: `klipper_estimator 3.7.4`
+
+Install it on the printer as `klipper_estimator_linux.real`, next to the
+`print-estimator` wrapper.
+
 ## Build (cross-compile for MIPS / AD5X)
 
 The binary must match the printer ABI: **MIPS32r5, hard-float FP64, NaN2008,

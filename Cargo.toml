@@ -4,3 +4,10 @@ members = [
   "lib",
   "tool"
 ]
+
+# Cross-build for the AD5X (Ingenic X2600: MIPS32r5, FP64, NaN2008, glibc).
+# std is built with -Zbuild-std=std,panic_abort and without default features,
+# so the profile must be panic = "abort": otherwise libstd still asks for
+# panic_unwind (E0463). Mirrors kiln-host's rust/Cargo.toml.
+[profile.release]
+panic = "abort"
